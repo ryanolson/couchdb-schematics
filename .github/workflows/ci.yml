@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    services:
+      couchdb:
+        image: couchdb:latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.9'
+      - run: pip install . --use-mirrors
+      - run: pip install -r dev-requirements.txt --use-mirrors
+      - run: py.test tests
