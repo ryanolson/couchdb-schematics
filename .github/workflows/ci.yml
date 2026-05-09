@@ -1,0 +1,20 @@
+name: CI
+
+on:
+  - push
+  - pull_request
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    services:
+      couchdb:
+        image: couchdb
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '2.7'
+      - run: pip install . --use-mirrors
+      - run: pip install -r dev-requirements.txt --use-mirrors
+      - run: py.test tests
